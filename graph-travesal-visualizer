@@ -1,0 +1,109 @@
+#include <iostream>
+using namespace std;
+
+#define MAX 20
+
+int adj[MAX][MAX];
+int visited[MAX];
+int n;
+
+// ---------------- DFS ----------------
+void dfs(int v) {
+    visited[v] = 1;
+    cout << v << " ";
+
+    for (int i = 0; i < n; i++) {
+        if (adj[v][i] == 1 && visited[i] == 0) {
+            dfs(i);
+        }
+    }
+}
+
+// ---------------- BFS ----------------
+void bfs(int start) {
+    int queue[MAX], front = 0, rear = 0;
+
+    for (int i = 0; i < n; i++)
+        visited[i] = 0;
+
+    queue[rear++] = start;
+    visited[start] = 1;
+
+    while (front < rear) {
+        int v = queue[front++];
+        cout << v << " ";
+
+        for (int i = 0; i < n; i++) {
+            if (adj[v][i] == 1 && visited[i] == 0) {
+                queue[rear++] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+// ---------------- Create Graph ----------------
+void createGraph() {
+    cout << "Enter number of vertices (max " << MAX << "): ";
+    cin >> n;
+
+    cout << "Enter adjacency matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> adj[i][j];
+        }
+    }
+}
+
+// ---------------- Main ----------------
+int main() {
+    int choice, startVertex;
+
+    do {
+        cout << "\n===== Graph Traversal Visualizer =====\n";
+        cout << "1. Create Graph\n";
+        cout << "2. Perform DFS\n";
+        cout << "3. Perform BFS\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+            case 1:
+                createGraph();
+                break;
+
+            case 2:
+                for (int i = 0; i < n; i++)
+                    visited[i] = 0;
+
+                cout << "Enter starting vertex for DFS: ";
+                cin >> startVertex;
+
+                cout << "DFS Traversal: ";
+                dfs(startVertex);
+                cout << endl;
+                break;
+
+            case 3:
+                cout << "Enter starting vertex for BFS: ";
+                cin >> startVertex;
+
+                cout << "BFS Traversal: ";
+                bfs(startVertex);
+                cout << endl;
+                break;
+
+            case 4:
+                cout << "Exiting...\n";
+                break;
+
+            default:
+                cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
